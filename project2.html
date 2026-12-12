@@ -1,0 +1,1740 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROJECT 2 | Inventory Management</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --green: #10a66d;
+    --dark: #18252d;
+    --bg: #f4f7f6;
+    --border: #e8eeeb;
+    --muted: #82918b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Inter, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: #26352e;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 235px;
+    height: 100vh;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    padding: 22px 15px;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--green);
+    padding: 8px;
+    margin-bottom: 35px;
+}
+
+.logo span {
+    color: var(--dark);
+}
+
+.menu-label {
+    font-size: 10px;
+    color: #a5b0aa;
+    padding: 12px;
+    letter-spacing: 1px;
+}
+
+.nav-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 7px;
+    color: #66736c;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: #e9f8f1;
+    color: var(--green);
+    font-weight: 600;
+}
+
+.nav-btn span {
+    display: inline-block;
+    width: 27px;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 235px;
+    padding: 28px;
+    max-width: 1700px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.header h1 {
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.header p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.user {
+    background: white;
+    padding: 11px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    border: 1px solid var(--border);
+}
+
+/* SECTIONS */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.page-title {
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.page-subtitle {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+/* DASHBOARD CARDS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.stat {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.stat-icon {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #e7f8ef;
+    color: var(--green);
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.stat p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.stat h2 {
+    font-size: 25px;
+    margin-top: 7px;
+}
+
+/* PANELS */
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.panel-header h3 {
+    font-size: 14px;
+}
+
+/* BUTTONS */
+
+.btn {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.btn-primary {
+    background: var(--green);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #078957;
+}
+
+.btn-secondary {
+    background: #edf2ef;
+    color: #526159;
+}
+
+.btn-danger {
+    background: #fff0f0;
+    color: #e04b4b;
+}
+
+.btn-small {
+    padding: 7px 10px;
+    font-size: 10px;
+    margin: 2px;
+}
+
+/* TABLE */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th {
+    text-align: left;
+    font-size: 10px;
+    padding: 14px 12px;
+    background: #f7faf8;
+    color: #718078;
+    letter-spacing: .4px;
+}
+
+td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #edf1ee;
+    font-size: 11px;
+}
+
+tr:hover td {
+    background: #fbfdfb;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.in-stock {
+    background: #e5f8ed;
+    color: #10975e;
+}
+
+.low-stock {
+    background: #fff4dc;
+    color: #c48a19;
+}
+
+.out-stock {
+    background: #ffe9e9;
+    color: #d84d4d;
+}
+
+/* SEARCH */
+
+.search {
+    padding: 10px 13px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 11px;
+    width: 220px;
+    outline: none;
+}
+
+.search:focus,
+input:focus,
+select:focus {
+    border-color: var(--green);
+}
+
+/* FORMS */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #536158;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+    font-size: 12px;
+    width: 100%;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0007;
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 570px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-content h2 {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+/* DASHBOARD CHART */
+
+.chart-bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    height: 180px;
+    border-bottom: 1px solid var(--border);
+    padding-top: 20px;
+    gap: 12px;
+}
+
+.chart-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    flex: 1;
+    gap: 7px;
+}
+
+.bar {
+    width: 100%;
+    max-width: 35px;
+    background: #20b87b;
+    border-radius: 5px 5px 0 0;
+}
+
+.chart-column small {
+    font-size: 9px;
+    color: var(--muted);
+}
+
+/* MOVEMENT */
+
+.movement-info {
+    background: #eaf8f0;
+    border-left: 3px solid var(--green);
+    padding: 14px;
+    margin-bottom: 18px;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.footer {
+    text-align: center;
+    padding: 25px;
+    color: #9aa69f;
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        width: 65px;
+        padding: 15px 6px;
+    }
+
+    .logo {
+        font-size: 0;
+        padding: 5px;
+    }
+
+    .logo:first-letter {
+        font-size: 21px;
+    }
+
+    .menu-label {
+        display: none;
+    }
+
+    .nav-btn {
+        font-size: 0;
+        text-align: center;
+        padding: 13px 4px;
+    }
+
+    .nav-btn span {
+        font-size: 18px;
+        width: auto;
+    }
+
+    .main {
+        margin-left: 65px;
+        padding: 15px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 18px;
+    }
+
+    .user {
+        display: none;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .panel-header {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">✦ ERP<span> SYSTEM</span></div>
+
+    <p class="menu-label">MAIN MENU</p>
+
+    <button class="nav-btn active" onclick="showPage('dashboard',this)">
+        <span>▦</span> Dashboard
+    </button>
+
+    <button class="nav-btn" onclick="showPage('materials',this)">
+        <span>▣</span> Material Master
+    </button>
+
+    <button class="nav-btn" onclick="showPage('inventory',this)">
+        <span>▤</span> Inventory
+    </button>
+
+    <button class="nav-btn" onclick="showPage('movement',this)">
+        <span>↔</span> Stock Movement
+    </button>
+
+    <button class="nav-btn" onclick="showPage('history',this)">
+        <span>◷</span> Transaction History
+    </button>
+
+    <p class="menu-label">SYSTEM</p>
+
+    <button class="nav-btn" onclick="showPage('about',this)">
+        <span>ⓘ</span> About Project
+    </button>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <header class="header">
+        <div>
+            <h1 id="headerTitle">Dashboard</h1>
+            <p>ERP System / Inventory Management / Overview</p>
+        </div>
+
+        <div class="user">ADMIN CONTROLLER</div>
+    </header>
+
+    <!-- DASHBOARD PAGE -->
+
+    <section class="page active" id="dashboard">
+
+        <h2 class="page-title">Dashboard Overview</h2>
+        <p class="page-subtitle">
+            Monitor your materials, stock levels and inventory transactions.
+        </p>
+
+        <div class="stats">
+
+            <div class="stat">
+                <div class="stat-icon">▣</div>
+                <p>Total Materials</p>
+                <h2 id="totalMaterials">0</h2>
+            </div>
+
+            <div class="stat">
+                <div class="stat-icon">▤</div>
+                <p>Total Stock Quantity</p>
+                <h2 id="totalStock">0</h2>
+            </div>
+
+            <div class="stat">
+                <div class="stat-icon">₱</div>
+                <p>Inventory Value</p>
+                <h2 id="inventoryValue">₱0</h2>
+            </div>
+
+            <div class="stat">
+                <div class="stat-icon">⚠</div>
+                <p>Low / Out of Stock</p>
+                <h2 id="lowStock">0</h2>
+            </div>
+
+        </div>
+
+        <div class="panel">
+
+            <div class="panel-header">
+                <h3>Inventory Summary</h3>
+                <span class="status in-stock">Live Demo Data</span>
+            </div>
+
+            <div class="chart-bars" id="dashboardChart"></div>
+
+        </div>
+
+        <div class="panel">
+
+            <div class="panel-header">
+                <h3>Recent Transactions</h3>
+                <button class="btn btn-secondary"
+                    onclick="showPage('history')">
+                    View All
+                </button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>DATE</th>
+                            <th>REFERENCE</th>
+                            <th>MATERIAL</th>
+                            <th>TYPE</th>
+                            <th>QUANTITY</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentTransactions"></tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MATERIAL MASTER PAGE -->
+
+    <section class="page" id="materials">
+
+        <h2 class="page-title">Material Master Data</h2>
+        <p class="page-subtitle">
+            Manage material information and maintain accurate records.
+        </p>
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <h3>Material Records</h3>
+
+                <button class="btn btn-primary"
+                    onclick="openMaterialModal()">
+                    + Add Material
+                </button>
+
+            </div>
+
+            <input type="text" class="search"
+                id="materialSearch"
+                placeholder="Search material..."
+                oninput="renderMaterials()">
+
+            <br><br>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>MATERIAL CODE</th>
+                            <th>MATERIAL NAME</th>
+                            <th>CATEGORY</th>
+                            <th>UNIT</th>
+                            <th>QUANTITY</th>
+                            <th>UNIT PRICE</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="materialTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- INVENTORY PAGE -->
+
+    <section class="page" id="inventory">
+
+        <h2 class="page-title">Inventory Management</h2>
+        <p class="page-subtitle">
+            Monitor available stock and inventory status.
+        </p>
+
+        <div class="panel">
+
+            <div class="panel-header">
+                <h3>Current Stock Overview</h3>
+                <button class="btn btn-secondary"
+                    onclick="renderInventory()">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>MATERIAL CODE</th>
+                            <th>DESCRIPTION</th>
+                            <th>AVAILABLE STOCK</th>
+                            <th>REORDER LEVEL</th>
+                            <th>STATUS</th>
+                            <th>STOCK VALUE</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="inventoryTable"></tbody>
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- STOCK MOVEMENT PAGE -->
+
+    <section class="page" id="movement">
+
+        <h2 class="page-title">Stock Movement</h2>
+        <p class="page-subtitle">
+            Record goods receipts and goods issues.
+        </p>
+
+        <div class="panel">
+
+            <h3 style="margin-bottom:20px">Post Inventory Transaction</h3>
+
+            <div class="movement-info">
+                <strong>Goods Receipt (GR):</strong> Adds stock to inventory.<br>
+                <strong>Goods Issue (GI):</strong> Deducts stock from inventory.
+                The transaction will automatically update the material quantity.
+            </div>
+
+            <form id="movementForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Movement Type *</label>
+                        <select id="movementType" required>
+                            <option value="GR">Goods Receipt (GR)</option>
+                            <option value="GI">Goods Issue (GI)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Material *</label>
+                        <select id="movementMaterial" required>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Quantity *</label>
+                        <input type="number" id="movementQty"
+                            min="1" step="1" required
+                            placeholder="Enter quantity">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Reference / Document No.</label>
+                        <input type="text" id="movementRef"
+                            placeholder="e.g. GR-2026-001">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Transaction Date *</label>
+                        <input type="date" id="movementDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Remarks</label>
+                        <input type="text" id="movementRemarks"
+                            placeholder="Optional remarks">
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="reset" class="btn btn-secondary">
+                        Clear
+                    </button>
+
+                    <button type="submit" class="btn btn-primary">
+                        Post Transaction
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- TRANSACTION HISTORY -->
+
+    <section class="page" id="history">
+
+        <h2 class="page-title">Transaction History</h2>
+        <p class="page-subtitle">
+            Review all recorded goods receipts and goods issues.
+        </p>
+
+        <div class="panel">
+
+            <div class="panel-header">
+                <h3>Inventory Movement Records</h3>
+                <button class="btn btn-secondary"
+                    onclick="exportHistory()">
+                    ↓ Export CSV
+                </button>
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>DATE</th>
+                            <th>REFERENCE</th>
+                            <th>MATERIAL</th>
+                            <th>MOVEMENT</th>
+                            <th>QUANTITY</th>
+                            <th>REMARKS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTable"></tbody>
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT PROJECT -->
+
+    <section class="page" id="about">
+
+        <h2 class="page-title">About This Project</h2>
+        <p class="page-subtitle">
+            Enterprise Inventory Management System.
+        </p>
+
+        <div class="panel">
+
+            <h3 style="margin-bottom:15px">
+                Project Description
+            </h3>
+
+            <p style="font-size:12px;line-height:2;color:#66736c">
+                This project is a browser-based ERP Inventory Management
+                System developed to demonstrate my understanding of
+                enterprise resource planning concepts, material master
+                data management, inventory control and stock movement
+                processing.
+            </p>
+
+            <br>
+
+            <h3 style="margin-bottom:15px">
+                Demonstrated Skills
+            </h3>
+
+            <ul style="font-size:12px;line-height:2.4;padding-left:20px;color:#66736c">
+                <li>Material Master Data Management</li>
+                <li>Create, Read, Update and Delete (CRUD) Operations</li>
+                <li>Goods Receipt (GR) Processing</li>
+                <li>Goods Issue (GI) Processing</li>
+                <li>Inventory Monitoring and Stock Verification</li>
+                <li>Transaction Documentation</li>
+                <li>Data Validation and Record Accuracy</li>
+                <li>HTML, CSS and JavaScript Development</li>
+                <li>Browser LocalStorage Data Persistence</li>
+            </ul>
+
+            <br>
+
+            <h3 style="margin-bottom:15px">Technology Stack</h3>
+
+            <p style="font-size:12px;color:#66736c;line-height:2">
+                Frontend: HTML5, CSS3, JavaScript<br>
+                Data Storage: Browser LocalStorage<br>
+            </p>
+
+            <br>
+
+            <div class="movement-info">
+                <strong>Project Scope:</strong>
+                This project is an independent ERP portfolio prototype
+                created for demonstration and educational purposes.
+                It is not integrated with a live SAP production environment,
+                SAP database, or official SAP APIs.
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer class="footer">
+         SAP / ERP Inventory Management System
+        <br><br>
+        Developed by Robert Joshua Custodio | VIBE CODER | IT Portfolio Project | 2026
+    </footer>
+
+</main>
+
+<!-- MATERIAL MODAL -->
+
+<div class="modal" id="materialModal">
+
+    <div class="modal-content">
+
+        <h2 id="modalTitle">Add New Material</h2>
+
+        <form id="materialForm">
+
+            <input type="hidden" id="editId">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Material Code *</label>
+                    <input type="text" id="matCode"
+                        placeholder="MAT-001" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Material Name *</label>
+                    <input type="text" id="matName"
+                        placeholder="Laptop" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Category *</label>
+                    <select id="matCategory" required>
+                        <option value="">Select Category</option>
+                        <option>Electronics</option>
+                        <option>Office Supplies</option>
+                        <option>IT Equipment</option>
+                        <option>Furniture</option>
+                        <option>Raw Materials</option>
+                        <option>Others</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Unit of Measure *</label>
+                    <select id="matUnit" required>
+                        <option value="PCS">PCS</option>
+                        <option value="BOX">BOX</option>
+                        <option value="KG">KG</option>
+                        <option value="LITER">LITER</option>
+                        <option value="SET">SET</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Initial Quantity *</label>
+                    <input type="number" id="matQty"
+                        min="0" step="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Unit Price (₱) *</label>
+                    <input type="number" id="matPrice"
+                        min="0" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Reorder Level *</label>
+                    <input type="number" id="matReorder"
+                        min="0" step="1" required>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="button"
+                    class="btn btn-secondary"
+                    onclick="closeModal()">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                    class="btn btn-primary">
+                    Save Material
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+// ===================================
+// 1. DATABASE / LOCAL STORAGE
+// ===================================
+
+const STORAGE_KEY = 'miniERP_materials_v1';
+const HISTORY_KEY = 'miniERP_history_v1';
+
+let materials = JSON.parse(
+    localStorage.getItem(STORAGE_KEY)
+) || [];
+
+let transactions = JSON.parse(
+    localStorage.getItem(HISTORY_KEY)
+) || [];
+
+function saveData() {
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(materials)
+    );
+
+    localStorage.setItem(
+        HISTORY_KEY,
+        JSON.stringify(transactions)
+    );
+}
+
+// INITIAL SAMPLE MATERIALS
+
+if (materials.length === 0) {
+
+    materials = [
+        {
+            id: 1,
+            code: 'MAT-001',
+            name: 'Laptop Computer',
+            category: 'IT Equipment',
+            unit: 'PCS',
+            qty: 25,
+            price: 35000,
+            reorder: 5
+        },
+        {
+            id: 2,
+            code: 'MAT-002',
+            name: 'Office Chair',
+            category: 'Furniture',
+            unit: 'PCS',
+            qty: 12,
+            price: 2500,
+            reorder: 5
+        },
+        {
+            id: 3,
+            code: 'MAT-003',
+            name: 'Printer Ink',
+            category: 'Office Supplies',
+            unit: 'PCS',
+            qty: 4,
+            price: 850,
+            reorder: 10
+        },
+        {
+            id: 4,
+            code: 'MAT-004',
+            name: 'Keyboard',
+            category: 'Electronics',
+            unit: 'PCS',
+            qty: 30,
+            price: 650,
+            reorder: 10
+        },
+        {
+            id: 5,
+            code: 'MAT-005',
+            name: 'Monitor',
+            category: 'IT Equipment',
+            unit: 'PCS',
+            qty: 0,
+            price: 7500,
+            reorder: 5
+        }
+    ];
+
+    saveData();
+}
+
+// ===================================
+// 2. NAVIGATION
+// ===================================
+
+function showPage(page, button) {
+
+    document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('active');
+    });
+
+    document.getElementById(page).classList.add('active');
+
+    document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.remove('active');
+    });
+
+    if (button) {
+        button.classList.add('active');
+    } else {
+        const nav = [...document.querySelectorAll('.nav-btn')]
+            .find(b => b.getAttribute('onclick').includes("'" + page + "'"));
+
+        if (nav) nav.classList.add('active');
+    }
+
+    const titles = {
+        dashboard: 'Dashboard',
+        materials: 'Material Master',
+        inventory: 'Inventory Management',
+        movement: 'Stock Movement',
+        history: 'Transaction History',
+        about: 'About Project'
+    };
+
+    document.getElementById('headerTitle').textContent =
+        titles[page] || 'Dashboard';
+
+    refreshAll();
+}
+
+// ===================================
+// 3. MATERIAL MASTER - CREATE
+// ===================================
+
+function openMaterialModal(id = null) {
+
+    document.getElementById('materialForm').reset();
+
+    document.getElementById('editId').value = '';
+
+    document.getElementById('modalTitle').textContent =
+        id ? 'Edit Material' : 'Add New Material';
+
+    if (id !== null) {
+
+        const item = materials.find(m => m.id === id);
+
+        if (!item) return;
+
+        document.getElementById('editId').value = item.id;
+        document.getElementById('matCode').value = item.code;
+        document.getElementById('matName').value = item.name;
+        document.getElementById('matCategory').value = item.category;
+        document.getElementById('matUnit').value = item.unit;
+        document.getElementById('matQty').value = item.qty;
+        document.getElementById('matPrice').value = item.price;
+        document.getElementById('matReorder').value = item.reorder;
+
+        // Avoid changing stock through material editing.
+        document.getElementById('matQty').disabled = true;
+
+    } else {
+        document.getElementById('matQty').disabled = false;
+    }
+
+    document.getElementById('materialModal').classList.add('show');
+}
+
+function closeModal() {
+    document.getElementById('materialModal')
+        .classList.remove('show');
+
+    document.getElementById('matQty').disabled = false;
+}
+
+document.getElementById('materialForm').addEventListener(
+    'submit',
+    function(e) {
+
+        e.preventDefault();
+
+        const id = document.getElementById('editId').value;
+
+        const code = document.getElementById('matCode')
+            .value.trim().toUpperCase();
+
+        const name = document.getElementById('matName')
+            .value.trim();
+
+        const category = document.getElementById('matCategory').value;
+        const unit = document.getElementById('matUnit').value;
+        const qty = Number(document.getElementById('matQty').value);
+        const price = Number(document.getElementById('matPrice').value);
+        const reorder = Number(document.getElementById('matReorder').value);
+
+        if (qty < 0 || price < 0 || reorder < 0 ||
+            !Number.isFinite(qty) || !Number.isFinite(price) ||
+            !Number.isFinite(reorder)) {
+            alert('Please enter valid non-negative numbers.');
+            return;
+        }
+
+        // CHECK DUPLICATE MATERIAL CODE
+
+        const duplicate = materials.some(m =>
+            m.code.toLowerCase() === code.toLowerCase() &&
+            String(m.id) !== id
+        );
+
+        if (duplicate) {
+            alert('Material code already exists!');
+            return;
+        }
+
+        if (id) {
+
+            // UPDATE MATERIAL
+
+            const item = materials.find(m => m.id === Number(id));
+
+            if (!item) return;
+
+            item.code = code;
+            item.name = name;
+            item.category = category;
+            item.unit = unit;
+            item.price = price;
+            item.reorder = reorder;
+
+            alert('Material updated successfully!');
+
+        } else {
+
+            // CREATE MATERIAL
+
+            materials.push({
+                id: Date.now(),
+                code,
+                name,
+                category,
+                unit,
+                qty,
+                price,
+                reorder
+            });
+
+            alert('Material added successfully!');
+        }
+
+        saveData();
+        closeModal();
+        refreshAll();
+
+    }
+);
+
+// ===================================
+// 4. READ MATERIALS
+// ===================================
+
+function renderMaterials() {
+
+    const search = document.getElementById('materialSearch')
+        .value.toLowerCase();
+
+    const filtered = materials.filter(m =>
+        m.code.toLowerCase().includes(search) ||
+        m.name.toLowerCase().includes(search) ||
+        m.category.toLowerCase().includes(search)
+    );
+
+    const tbody = document.getElementById('materialTable');
+
+    if (filtered.length === 0) {
+        tbody.innerHTML =
+            '<tr><td colspan="7" class="empty">No materials found.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = filtered.map(m => `
+
+        <tr>
+            <td><strong>${escapeHTML(m.code)}</strong></td>
+            <td>${escapeHTML(m.name)}</td>
+            <td>${escapeHTML(m.category)}</td>
+            <td>${escapeHTML(m.unit)}</td>
+            <td>${m.qty}</td>
+            <td>₱${money(m.price)}</td>
+
+            <td>
+                <button class="btn btn-secondary btn-small"
+                    onclick="openMaterialModal(${m.id})">
+                    Edit
+                </button>
+
+                <button class="btn btn-danger btn-small"
+                    onclick="deleteMaterial(${m.id})">
+                    Delete
+                </button>
+            </td>
+        </tr>
+
+    `).join('');
+
+}
+
+// ===================================
+// 5. DELETE MATERIAL
+// ===================================
+
+function deleteMaterial(id) {
+
+    const item = materials.find(m => m.id === id);
+
+    if (!item) return;
+
+    const hasHistory = transactions.some(t => t.materialId === id);
+
+    if (hasHistory) {
+        alert('Cannot delete this material because it has recorded stock transactions. This preserves the inventory audit history.');
+        return;
+    }
+
+    if (!confirm(
+        'Are you sure you want to delete ' + item.name + '?'
+    )) return;
+
+    materials = materials.filter(m => m.id !== id);
+
+    saveData();
+    refreshAll();
+
+    alert('Material deleted successfully!');
+}
+
+// ===================================
+// 6. INVENTORY MANAGEMENT
+// ===================================
+
+function stockStatus(m) {
+
+    if (m.qty === 0) {
+        return '<span class="status out-stock">Out of Stock</span>';
+    }
+
+    if (m.qty <= m.reorder) {
+        return '<span class="status low-stock">Low Stock</span>';
+    }
+
+    return '<span class="status in-stock">In Stock</span>';
+}
+
+function renderInventory() {
+
+    const tbody = document.getElementById('inventoryTable');
+
+    if (materials.length === 0) {
+        tbody.innerHTML =
+            '<tr><td colspan="6" class="empty">No inventory records.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = materials.map(m => `
+
+        <tr>
+            <td><strong>${escapeHTML(m.code)}</strong></td>
+            <td>${escapeHTML(m.name)}</td>
+            <td>${m.qty} ${escapeHTML(m.unit)}</td>
+            <td>${m.reorder} ${escapeHTML(m.unit)}</td>
+            <td>${stockStatus(m)}</td>
+            <td>₱${money(m.qty * m.price)}</td>
+        </tr>
+
+    `).join('');
+
+}
+
+// ===================================
+// 7. STOCK MOVEMENT / POST TRANSACTION
+// ===================================
+
+document.getElementById('movementDate').value =
+    new Date().toISOString().slice(0, 10);
+
+function populateMaterialOptions() {
+
+    const select = document.getElementById('movementMaterial');
+
+    select.innerHTML = '<option value="">Select Material</option>';
+
+    materials.forEach(m => {
+
+        select.innerHTML += `
+            <option value="${m.id}">
+                ${escapeHTML(m.code)} - ${escapeHTML(m.name)}
+                (Stock: ${m.qty})
+            </option>
+        `;
+
+    });
+
+}
+
+document.getElementById('movementForm').addEventListener(
+    'submit',
+    function(e) {
+
+        e.preventDefault();
+
+        const type = document.getElementById('movementType').value;
+        const materialId = Number(
+            document.getElementById('movementMaterial').value
+        );
+
+        const qty = Number(
+            document.getElementById('movementQty').value
+        );
+
+        const reference = document.getElementById('movementRef')
+            .value.trim();
+
+        const date = document.getElementById('movementDate').value;
+
+        const remarks = document.getElementById('movementRemarks')
+            .value.trim();
+
+        const material = materials.find(m => m.id === materialId);
+
+        if (!material) {
+            alert('Please select a valid material.');
+            return;
+        }
+
+        if (!Number.isInteger(qty) || qty <= 0) {
+            alert('Quantity must be a positive whole number.');
+            return;
+        }
+
+        if (!date) {
+            alert('Please select a transaction date.');
+            return;
+        }
+
+        // GOODS ISSUE VALIDATION
+
+        if (type === 'GI' && qty > material.qty) {
+            alert(
+                'Insufficient stock! Available quantity: ' +
+                material.qty
+            );
+            return;
+        }
+
+        // UPDATE INVENTORY
+
+        if (type === 'GR') {
+            material.qty += qty;
+        } else {
+            material.qty -= qty;
+        }
+
+        // RECORD TRANSACTION
+
+        transactions.unshift({
+
+            id: Date.now(),
+
+            materialId: material.id,
+
+            code: material.code,
+
+            name: material.name,
+
+            type: type,
+
+            qty: qty,
+
+            reference: reference || 'TRX-' + Date.now(),
+
+            date: date,
+
+            remarks: remarks || '-'
+
+        });
+
+        saveData();
+
+        this.reset();
+
+        document.getElementById('movementDate').value =
+            new Date().toISOString().slice(0, 10);
+
+        refreshAll();
+
+        alert(
+            'Transaction posted successfully!\n' +
+            'Material: ' + material.name +
+            '\nNew stock: ' + material.qty
+        );
+
+    }
+);
+
+// ===================================
+// 8. TRANSACTION HISTORY
+// ===================================
+
+function renderHistory() {
+
+    const tbody = document.getElementById('historyTable');
+
+    if (transactions.length === 0) {
+        tbody.innerHTML =
+            '<tr><td colspan="6" class="empty">No transactions recorded.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = transactions.map(t => `
+
+        <tr>
+
+            <td>${escapeHTML(t.date)}</td>
+
+            <td>${escapeHTML(t.reference)}</td>
+
+            <td>${escapeHTML(t.code)} - ${escapeHTML(t.name)}</td>
+
+            <td>
+                ${t.type === 'GR'
+                    ? '<span class="status in-stock">Goods Receipt</span>'
+                    : '<span class="status low-stock">Goods Issue</span>'}
+            </td>
+
+            <td>${t.type === 'GR' ? '+' : '-'}${t.qty}</td>
+
+            <td>${escapeHTML(t.remarks)}</td>
+
+        </tr>
+
+    `).join('');
+
+}
+
+// ===================================
+// 9. DASHBOARD SUMMARY
+// ===================================
+
+function renderDashboard() {
+
+    const totalMaterials = materials.length;
+
+    const totalStock = materials.reduce(
+        (sum, m) => sum + m.qty, 0
+    );
+
+    const inventoryValue = materials.reduce(
+        (sum, m) => sum + (m.qty * m.price), 0
+    );
+
+    const low = materials.filter(
+        m => m.qty <= m.reorder
+    ).length;
+
+    document.getElementById('totalMaterials').textContent =
+        totalMaterials;
+
+    document.getElementById('totalStock').textContent =
+        totalStock.toLocaleString();
+
+    document.getElementById('inventoryValue').textContent =
+        '₱' + money(inventoryValue);
+
+    document.getElementById('lowStock').textContent =
+        low;
+
+    // INVENTORY BAR CHART
+
+    const chart = document.getElementById('dashboardChart');
+
+    const max = Math.max(
+        1,
+        ...materials.map(m => m.qty)
+    );
+
+    chart.innerHTML = materials.length
+        ? materials.slice(0, 8).map(m => `
+
+            <div class="chart-column">
+
+                <div class="bar"
+                    title="${escapeHTML(m.name)}: ${m.qty}"
+                    style="height:${Math.max(3, (m.qty / max) * 100)}%">
+                </div>
+
+                <small>${escapeHTML(m.code)}</small>
+
+            </div>
+
+        `).join('')
+        : '<div class="empty">No materials available.</div>';
+
+    // RECENT TRANSACTIONS
+
+    const recent = document.getElementById('recentTransactions');
+
+    recent.innerHTML = transactions.length
+        ? transactions.slice(0, 5).map(t => `
+
+            <tr>
+                <td>${escapeHTML(t.date)}</td>
+                <td>${escapeHTML(t.reference)}</td>
+                <td>${escapeHTML(t.name)}</td>
+                <td>${t.type === 'GR' ? 'Goods Receipt' : 'Goods Issue'}</td>
+                <td>${t.type === 'GR' ? '+' : '-'}${t.qty}</td>
+            </tr>
+
+        `).join('')
+        : '<tr><td colspan="5" class="empty">No recent transactions.</td></tr>';
+
+}
+
+// ===================================
+// 10. EXPORT HISTORY TO CSV
+// ===================================
+
+function exportHistory() {
+
+    if (transactions.length === 0) {
+        alert('There are no transactions to export.');
+        return;
+    }
+
+    const headers = [
+        'Date',
+        'Reference',
+        'Material Code',
+        'Material Name',
+        'Movement Type',
+        'Quantity',
+        'Remarks'
+    ];
+
+    const rows = transactions.map(t => [
+        t.date,
+        t.reference,
+        t.code,
+        t.name,
+        t.type,
+        t.qty,
+        t.remarks
+    ]);
+
+    const csv = [headers, ...rows].map(row =>
+        row.map(value =>
+            '"' + String(value).replace(/"/g, '""') + '"'
+        ).join(',')
+    ).join('\n');
+
+    const blob = new Blob(
+        ['\uFEFF' + csv],
+        { type: 'text/csv;charset=utf-8;' }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = 'ERP_Transaction_History.csv';
+
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+}
+
+// ===================================
+// 11. UTILITIES
+// ===================================
+
+function money(value) {
+    return Number(value).toLocaleString('en-PH', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[char]);
+}
+
+// ===================================
+// 12. REFRESH ALL MODULES
+// ===================================
+
+function refreshAll() {
+
+    renderDashboard();
+
+    renderMaterials();
+
+    renderInventory();
+
+    renderHistory();
+
+    populateMaterialOptions();
+
+}
+
+// INITIALIZE APPLICATION
+
+refreshAll();
+
+</script>
+
+</body>
+</html>
